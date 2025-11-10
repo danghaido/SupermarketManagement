@@ -26,19 +26,17 @@ public class LoginServlet extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
-        // Lấy role thay vì boolean
         String role = loginDAO.checkLogin(username, password);
 
         if (role != null) {
-            // Kiểm tra role có chứa từ "Management" (không phân biệt hoa thường)
             if (role.toLowerCase().contains("management")) {
-                response.sendRedirect("MenuViewStat.jsp");  // Trang quản lý thống kê
+                response.sendRedirect("MenuViewStat.jsp");
             } else {
-                response.sendRedirect("Updating.jsp");      // Trang "đang cập nhật"
+                response.sendRedirect("Updating.jsp");
             }
         } else {
             request.setAttribute("errorMessage", "Invalid username or password!");
-            request.getRequestDispatcher("login.jsp").forward(request, response);
+            request.getRequestDispatcher("LoginView.jsp").forward(request, response);
         }
     }
 

@@ -13,7 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 import DAO.CustomerDAO;
 import model.Customer;
 
-@WebServlet("/register")
+@WebServlet("/Register")
 public class RegisterServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private CustomerDAO customerDAO;
@@ -62,21 +62,21 @@ public class RegisterServlet extends HttpServlet {
             boolean success = customerDAO.addNewCustomer(customer);
             if (success) {
             	request.getSession().setAttribute("registerMsg", "Succesful registration!");
-            	response.sendRedirect(request.getContextPath() + "/menuView.jsp");
+            	response.sendRedirect(request.getContextPath() + "/MenuView.jsp");
             } else {
                 request.setAttribute("errorMessage", "Username already existed!");
-                request.getRequestDispatcher("registerView.jsp").forward(request, response);
+                request.getRequestDispatcher("RegisterView.jsp").forward(request, response);
             }
         } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("errorMessage", "Error: " + e.getMessage());
-            request.getRequestDispatcher("registerView.jsp").forward(request, response);
+            request.getRequestDispatcher("RegisterView.jsp").forward(request, response);
         }
     }
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.sendRedirect("register.jsp");
+        response.sendRedirect("RegisterView.jsp");
     }
 }

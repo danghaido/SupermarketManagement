@@ -64,11 +64,11 @@
 
         <h2>Welcome to Supermarket System</h2>
 
-        <form action="login.jsp" method="get">
+        <form action="LoginView.jsp" method="get">
             <input type="submit" name="subLogin" value="Login as an Employee">
         </form>
 
-        <form action="registerView.jsp" method="get">
+        <form action="RegisterView.jsp" method="get">
             <input type="submit" name="subRegister" value="Register">
         </form>
     </div>

@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Register Customer</title>
+    <title>Login Page</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -14,8 +14,8 @@
         .container {
             background-color: #E9EDF3;
             border-radius: 12px;
-            width: 420px;
-            margin: 80px auto;
+            width: 360px;
+            margin: 100px auto;
             padding: 30px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
@@ -31,14 +31,12 @@
 
         td {
             padding: 8px;
-            text-align: left;
         }
 
         input[type="text"],
-        input[type="password"],
-        input[type="date"] {
+        input[type="password"] {
             padding: 6px;
-            width: 180px;
+            width: 160px;
             border-radius: 5px;
             border: 1px solid #aaa;
         }
@@ -58,6 +56,11 @@
             background-color: #406487;
         }
 
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+
         a {
             display: block;
             margin-top: 15px;
@@ -68,32 +71,15 @@
         a:hover {
             text-decoration: underline;
         }
-
-        .error {
-            color: red;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <h2>Register New Customer</h2>
+        <h2>Employee Login</h2>
 
-        <% 
-            String errorMessage = (String) request.getAttribute("errorMessage");
-            if (errorMessage != null) {
-        %>
-            <p class="error"><%= errorMessage %></p>
-        <% } %>
-
-        <form action="${pageContext.request.contextPath}/register" method="post">
+        <form action="${pageContext.request.contextPath}/login" method="post">
             <table>
-                <tr>
-                    <td>Name:</td>
-                    <td><input type="text" name="name" required></td>
-                </tr>
                 <tr>
                     <td>Username:</td>
                     <td><input type="text" name="username" required></td>
@@ -103,22 +89,18 @@
                     <td><input type="password" name="password" required></td>
                 </tr>
                 <tr>
-                    <td>Date of Birth:</td>
-                    <td><input type="date" name="dob"></td>
-                </tr>
-                <tr>
-                    <td>Address:</td>
-                    <td><input type="text" name="address"></td>
-                </tr>
-                <tr>
                     <td colspan="2" style="text-align:center;">
-                        <input type="submit" value="Register">
+                        <input type="submit" value="Login">
                     </td>
                 </tr>
             </table>
         </form>
 
-        <a href="menuView.jsp">← Back to Menu</a>
+        <% if (request.getAttribute("errorMessage") != null) { %>
+            <p class="error"><%= request.getAttribute("errorMessage") %></p>
+        <% } %>
+
+        <a href="MenuView.jsp">← Back to Menu</a>
     </div>
 </body>
 </html>
