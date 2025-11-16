@@ -49,7 +49,7 @@ public class ItemStatDAO extends DAO {
         	    "    GROUP BY it.id " +
         	    ") AS s ON i.id = s.id " +
         	    "GROUP BY i.id, i.name " +
-        	    "ORDER BY i.id";
+        	    "ORDER BY totalRevenue DESC";
 
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {

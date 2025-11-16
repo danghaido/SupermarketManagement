@@ -23,6 +23,6 @@ public class LogoutServlet extends HttpServlet {
         }
 
         // Quay lại trang đăng nhập
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("LoginView.jsp");
     }
 }

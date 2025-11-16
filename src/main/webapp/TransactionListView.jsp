@@ -27,6 +27,7 @@
         <tr>
             <th>ID</th>
             <th>Payment Date</th>
+            <th>Payment Type</th>
             <th>Customer Name</th>
             <th>Quantity</th>
             <th>Total Money</th>
@@ -38,6 +39,7 @@
         <tr>
             <td><%= t.getId() %></td>
             <td><%= t.getPaymentDate() %></td>
+            <td><%= t.getPaymentType() %></td>
             <td><%= t.getCustomerName() %></td>
             <td><%= t.getQuantity() %></td>
             <td><%= t.getTotalPayment() %></td>

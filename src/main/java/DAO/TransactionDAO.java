@@ -14,7 +14,7 @@ public class TransactionDAO extends DAO {
         List<Transaction> list = new ArrayList<>();
 
         String sql = 
-            "SELECT t.id AS transactionId, t.paymentDate, u.name AS customerName, " +
+            "SELECT t.id AS transactionId, t.paymentDate, t.paymentType, u.name AS customerName, " +
             "       oi.selectedQuantity AS quantity, " +
             "       (oi.selectedQuantity * i.price) AS totalMoney " +
             "FROM tblTransaction t " +
@@ -26,7 +26,7 @@ public class TransactionDAO extends DAO {
             "JOIN tblUser u ON u.id = c.id " +
             "WHERE i.id = ? AND t.paymentDate BETWEEN ? AND ? " +
             "UNION ALL " +
-            "SELECT t.id AS transactionId, t.paymentDate, u.name AS customerName, " +
+            "SELECT t.id AS transactionId, t.paymentDate, t.paymentType, u.name AS customerName, " +
             "       pi.selectedQuantity AS quantity, " +
             "       (pi.selectedQuantity * i.price) AS totalMoney " +
             "FROM tblTransaction t " +
@@ -52,6 +52,7 @@ public class TransactionDAO extends DAO {
                 Transaction tr = new Transaction();
                 tr.setId(rs.getInt("transactionId"));
                 tr.setPaymentDate(rs.getDate("paymentDate"));
+                tr.setPaymentType(rs.getString("paymentType"));
                 tr.setCustomerName(rs.getString("customerName"));
                 tr.setQuantity(rs.getInt("quantity"));
                 tr.setTotalPayment(rs.getFloat("totalMoney"));
